@@ -52,6 +52,17 @@ Next, I used NumPy's np.cbrt() function to calculate the cube roots of those 64 
 
 Finally, I displayed the generated constants in hexadecimal form and compared them against the official SHA-256 round constants provided in the Secure Hash Standard to verify their accuracy.
 
+### Problem 3 - Padding and Parsing Messages
+Status: Completed
+
+This problem involved implementing the block_parse(msg) generator function in order to prepare messages for processing by the SHA-256 algorithm. The function accepts a message as a bytes object and applies the padding specified in the Secure Hash Standard.
+
+I started by implementing the padding process by appending a 1 bit to the end of the original message, followed by the required number of zero bits. The padding ensures that the message length reaches 448 bits modulo 512, leaving the final 64 bits available to store the original message length.
+
+Next, I calculated the original message length in bits and converted it into a 64-bit big-endian integer. This value was then appended to the padded message. The implementation also accounts for messages that require either one or two final 512-bit blocks, depending on their length.
+
+Finally, I implemented the initial parsing step by converting groups of four bytes from the padded message into 32-bit integers using the required big-endian byte order. I texted this using a simple message (b"A") and displayed the resulting word in hexadecimal form to verify that the conversion was working correctly.
+
 ## Requirements
 
 This project uses Python and Jupyter Notebook, alongside NumPy for 32-bit unsigned integer operations.
@@ -108,3 +119,11 @@ The following sources were consulted during Problem 2 to help understand bitwise
 - https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf?utm_source=chatgpt.com -> SHA-256 constants
 
 - https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.180-4.pdf -> Secure Hash Standard
+
+- - The following sources were consulted during Problem 4 to help understand padding and parsing messages
+
+- https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf
+
+- https://www.tutorialspoint.com/cryptography/sha_256_algorithm.htm
+
+- 
